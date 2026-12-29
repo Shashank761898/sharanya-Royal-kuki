@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8e1f4" />
+  <title>To My Forever Favourite Akka ❤️ | Happy Birthday Sharanya</title>
+  <meta
+    name="description"
+    content="A special birthday surprise crafted with love for Sharanya Royal Bojja (Akkiiiii) from her Thammudu, Shashank."
+  />
+
+  <!-- Elegant Google Fonts with graceful fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <!--
+    ============================================================
+    HOW TO REPLACE PHOTOS & MUSIC LATER (EASY GUIDE FOR SHASHANK)
+    ============================================================
+    - Photos live in: assets/photos/
+      1. assets/photos/photo-1-garden-purple.jpg
+      2. assets/photos/photo-2-rooftop-halfsaree.png
+      3. assets/photos/photo-3-yellow-sunshine.jpg
+      4. assets/photos/photo-4-mirror-pink.jpg
+      5. assets/photos/photo-5-cute-cat-filter.jpg
+      6. assets/photos/photo-6-cute-bottu.jpg
+      Just overwrite any file with the same filename (or update the src below).
+    - Music lives in: assets/music/birthday-song.mp3
+      Replace it with any MP3 file named birthday-song.mp3 (or update the <audio> src below).
+    ============================================================
+  -->
+
+  <!-- Loading Overlay -->
+  <div id="preloader" class="preloader" aria-label="Loading birthday surprise">
+    <div class="preloader-inner">
+      <div class="loader-heart-wrap" aria-hidden="true">
+        <svg class="loader-heart" viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="loaderHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff85b3" />
+              <stop offset="50%" stop-color="#c084fc" />
+              <stop offset="100%" stop-color="#7c3aed" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M32 54.5C32 54.5 9 40.2 9 22.8C9 15.1 15 9.5 22.2 9.5C26.7 9.5 30.2 12 32 15.2C33.8 12 37.3 9.5 41.8 9.5C49 9.5 55 15.1 55 22.8C55 40.2 32 54.5 32 54.5Z"
+            fill="url(#loaderHeartGrad)"
+          />
+        </svg>
+        <span class="loader-ring"></span>
+      </div>
+      <p class="loader-eyebrow">To My Forever Favourite Akka</p>
+      <p class="loader-title">Preparing Akkiiiii's Surprise…</p>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Ambient Background Canvas (floating sparkles, hearts & bokeh) -->
+  <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Celebration Burst Canvas (confetti, glowing hearts & petals on click) -->
+  <canvas id="burstCanvas" class="burst-canvas" aria-hidden="true"></canvas>
+
+  <!-- Delicate Animated Butterflies -->
+  <div class="butterflies-layer" aria-hidden="true">
+    <div class="butterfly butterfly-1">
+      <svg viewBox="0 0 60 50" width="44" height="36">
+        <path class="wing wing-left" d="M29 25 C12 4, 2 10, 6 26 C8 36, 20 34, 29 27 Z" fill="rgba(244,143,177,0.72)" />
+        <path class="wing wing-left" d="M28 28 C18 32, 12 44, 21 44 C26 44, 28 36, 29 30 Z" fill="rgba(192,132,252,0.7)" />
+        <path class="wing wing-right" d="M31 25 C48 4, 58 10, 54 26 C52 36, 40 34, 31 27 Z" fill="rgba(244,143,177,0.72)" />
+        <path class="wing wing-right" d="M32 28 C42 32, 48 44, 39 44 C34 44, 32 36, 31 30 Z" fill="rgba(192,132,252,0.7)" />
+        <ellipse cx="30" cy="27" rx="1.8" ry="8" fill="#5b2a86" opacity="0.65" />
+      </svg>
+    </div>
+    <div class="butterfly butterfly-2">
+      <svg viewBox="0 0 60 50" width="34" height="28">
+        <path class="wing wing-left" d="M29 25 C12 4, 2 10, 6 26 C8 36, 20 34, 29 27 Z" fill="rgba(216,180,254,0.78)" />
+        <path class="wing wing-left" d="M28 28 C18 32, 12 44, 21 44 C26 44, 28 36, 29 30 Z" fill="rgba(249,168,212,0.72)" />
+        <path class="wing wing-right" d="M31 25 C48 4, 58 10, 54 26 C52 36, 40 34, 31 27 Z" fill="rgba(216,180,254,0.78)" />
+        <path class="wing wing-right" d="M32 28 C42 32, 48 44, 39 44 C34 44, 32 36, 31 30 Z" fill="rgba(249,168,212,0.72)" />
+        <ellipse cx="30" cy="27" rx="1.6" ry="7.5" fill="#6b21a8" opacity="0.6" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <span id="scrollProgressBar"></span>
+  </div>
+
+  <!-- Subtle Floating Chapter Navigation (shown after opening gift) -->
+  <nav id="chapterNav" class="chapter-nav" aria-label="Birthday sections">
+    <a href="#celebration" data-nav="celebration">Cake</a>
+    <a href="#memories" data-nav="memories">Memories</a>
+    <a href="#letter" data-nav="letter">Letter</a>
+    <a href="#moments" data-nav="moments">Moments</a>
+    <a href="#finale" data-nav="finale">Finale</a>
+  </nav>
+
+  <!-- Audio Source (Local MP3 — replace assets/music/birthday-song.mp3 anytime) -->
+  <audio id="bgMusic" src="assets/music/birthday-song.mp3" preload="auto" loop></audio>
+
+  <!-- Persistent Glassmorphism Music Player -->
+  <div id="musicPlayer" class="music-player" role="region" aria-label="Birthday music player">
+    <button
+      id="musicToggleBtn"
+      class="mp-play-btn"
+      type="button"
+      aria-label="Play birthday song"
+      aria-pressed="false"
+    >
+      <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
+      </svg>
+      <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" />
+        <rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" />
+      </svg>
+    </button>
+
+    <div class="mp-info">
+      <span class="mp-title">Happy Birthday Akka 🎂</span>
+      <span id="mpStatus" class="mp-status">Tap play for music</span>
+    </div>
+
+    <div class="mp-visualizer" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="mp-volume-wrap">
+      <button id="muteBtn" class="mp-mute-btn" type="button" aria-label="Mute or unmute music">
+        <svg class="icon-vol-on" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.5h4l5-4v13l-5-4H4z" fill="currentColor" />
+          <path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" />
+        </svg>
+        <svg class="icon-vol-off" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.5h4l5-4v13l-5-4H4z" fill="currentColor" />
+          <path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+      <input
+        id="volumeSlider"
+        class="mp-volume-slider"
+        type="range"
+        min="0"
+        max="1"
+        step="0.01"
+        value="0.72"
+        aria-label="Music volume"
+      />
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 1: SURPRISE OPENING 🎁
+       ========================================================= -->
+  <section id="opening" class="section opening-section" aria-label="Surprise opening">
+    <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-3" aria-hidden="true"></div>
+
+    <!-- Corner floral silhouettes -->
+    <svg class="floral-corner floral-tl" viewBox="0 0 220 220" aria-hidden="true">
+      <g opacity="0.55">
+        <circle cx="52" cy="52" r="24" fill="#f9a8d4" opacity="0.55" />
+        <circle cx="80" cy="36" r="18" fill="#d8b4fe" opacity="0.6" />
+        <circle cx="34" cy="84" r="19" fill="#fbcfe8" opacity="0.7" />
+        <circle cx="78" cy="78" r="15" fill="#e9d5ff" opacity="0.65" />
+        <circle cx="58" cy="60" r="8" fill="#fde68a" opacity="0.9" />
+        <path d="M14 14 Q64 42 128 24" stroke="#a855f7" stroke-width="2" fill="none" opacity="0.35" />
+        <path d="M18 18 Q36 78 24 142" stroke="#ec4899" stroke-width="2" fill="none" opacity="0.35" />
+        <ellipse cx="118" cy="36" rx="14" ry="7" transform="rotate(-24 118 36)" fill="#c4b5fd" opacity="0.45" />
+        <ellipse cx="42" cy="126" rx="13" ry="7" transform="rotate(64 42 126)" fill="#f9a8d4" opacity="0.45" />
+      </g>
+    </svg>
+    <svg class="floral-corner floral-br" viewBox="0 0 220 220" aria-hidden="true">
+      <g opacity="0.5">
+        <circle cx="168" cy="168" r="26" fill="#d8b4fe" opacity="0.55" />
+        <circle cx="140" cy="184" r="19" fill="#f9a8d4" opacity="0.6" />
+        <circle cx="186" cy="136" r="19" fill="#fbcfe8" opacity="0.65" />
+        <circle cx="144" cy="144" r="14" fill="#e9d5ff" opacity="0.6" />
+        <circle cx="162" cy="162" r="8" fill="#fde68a" opacity="0.9" />
+        <ellipse cx="104" cy="184" rx="15" ry="7" transform="rotate(-18 104 184)" fill="#f9a8d4" opacity="0.42" />
+        <ellipse cx="182" cy="96" rx="13" ry="6.5" transform="rotate(72 182 96)" fill="#c4b5fd" opacity="0.42" />
+      </g>
+    </svg>
+
+    <div class="opening-content">
+      <div class="theme-pill">
+        <span class="pill-sparkle" aria-hidden="true">✦</span>
+        <span>To My Forever Favourite Akka ❤️</span>
+        <span class="pill-sparkle" aria-hidden="true">✦</span>
+      </div>
+
+      <h1 class="opening-title">
+        Hey <span class="gradient-script">Akkiiiii!</span> <span class="pulse-emoji" aria-hidden="true">❤️</span>
+      </h1>
+      <p class="opening-subtitle">
+        Someone has created a little surprise just for you…
+      </p>
+
+      <!-- Animated Gift Box -->
+      <div class="gift-stage">
+        <div class="gift-halo" aria-hidden="true"></div>
+        <button
+          id="giftBoxBtn"
+          class="gift-box"
+          type="button"
+          aria-label="Open your birthday gift box"
+        >
+          <span class="gift-sparkles" aria-hidden="true">
+            <i>✦</i><i>♥</i><i>✦</i><i>♥</i><i>✧</i>
+          </span>
+          <span class="gift-lid">
+            <span class="gift-bow">
+              <span class="bow-loop bow-left"></span>
+              <span class="bow-loop bow-right"></span>
+              <span class="bow-knot"></span>
+            </span>
+            <span class="lid-ribbon"></span>
+          </span>
+          <span class="gift-body">
+            <span class="body-ribbon-v"></span>
+            <span class="body-ribbon-h"></span>
+            <span class="gift-glow-inside"></span>
+          </span>
+        </button>
+        <div class="gift-shadow" aria-hidden="true"></div>
+      </div>
+
+      <button id="openSurpriseBtn" class="btn-primary btn-glow" type="button">
+        <span>Open Your Surprise 🎁</span>
+        <span class="btn-shine" aria-hidden="true"></span>
+      </button>
+
+      <p class="opening-hint">Tap the gift box or button & turn your sound up ♪</p>
+    </div>
+  </section>
+
+  <!-- Main Surprise Journey (revealed after opening the gift) -->
+  <main id="surpriseMain" class="surprise-main">
+    <!-- =========================================================
+         SECTION 2: BIRTHDAY CELEBRATION 🎂
+         ========================================================= -->
+    <section id="celebration" class="section celebration-section">
+      <div class="section-orb orb-pink" aria-hidden="true"></div>
+      <div class="section-orb orb-lavender" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="celebration-header reveal">
+          <span class="section-kicker">✦ Today Belongs To You ✦</span>
+          <h2 class="celebration-happy">Happy Birthday</h2>
+          <h3 class="celebration-name">Sharanya Royal Bojja <span class="heart-beat">❤️</span></h3>
+          <p class="celebration-tagline">Today is all about you, Akkiiiii! 🥹</p>
+        </div>
+
+        <!-- Animated Birthday Cake Card -->
+        <div class="cake-showcase glass-card reveal">
+          <!-- Side flower garlands -->
+          <div class="cake-flowers left" aria-hidden="true">
+            <svg viewBox="0 0 110 150">
+              <circle cx="48" cy="36" r="18" fill="#fbcfe8" />
+              <circle cx="30" cy="58" r="14" fill="#d8b4fe" />
+              <circle cx="66" cy="58" r="14" fill="#f9a8d4" />
+              <circle cx="48" cy="52" r="7" fill="#fde68a" />
+              <circle cx="62" cy="96" r="16" fill="#e9d5ff" />
+              <circle cx="42" cy="116" r="13" fill="#f9a8d4" />
+              <circle cx="52" cy="105" r="6" fill="#fde68a" />
+              <path d="M48 18 Q28 82 54 140" stroke="#a855f7" stroke-width="2" fill="none" opacity="0.35" />
+            </svg>
+          </div>
+          <div class="cake-flowers right" aria-hidden="true">
+            <svg viewBox="0 0 110 150">
+              <circle cx="62" cy="36" r="18" fill="#e9d5ff" />
+              <circle cx="80" cy="58" r="14" fill="#f9a8d4" />
+              <circle cx="44" cy="58" r="14" fill="#d8b4fe" />
+              <circle cx="62" cy="52" r="7" fill="#fde68a" />
+              <circle cx="48" cy="96" r="16" fill="#fbcfe8" />
+              <circle cx="68" cy="116" r="13" fill="#d8b4fe" />
+              <circle cx="58" cy="105" r="6" fill="#fde68a" />
+              <path d="M62 18 Q82 82 56 140" stroke="#ec4899" stroke-width="2" fill="none" opacity="0.35" />
+            </svg>
+          </div>
+
+          <div class="cake-stage">
+            <div class="cake-aura" aria-hidden="true"></div>
+            <div id="birthdayCake" class="cake" role="img" aria-label="Animated birthday cake with three glowing candles">
+              <!-- Candles -->
+              <div class="candles">
+                <button class="candle" type="button" data-candle="0" aria-label="Blow out candle 1">
+                  <span class="flame"><span class="flame-inner"></span></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="candle-stick"></span>
+                </button>
+                <button class="candle candle-tall" type="button" data-candle="1" aria-label="Blow out candle 2">
+                  <span class="flame"><span class="flame-inner"></span></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="candle-stick"></span>
+                </button>
+                <button class="candle" type="button" data-candle="2" aria-label="Blow out candle 3">
+                  <span class="flame"><span class="flame-inner"></span></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="candle-stick"></span>
+                </button>
+              </div>
+
+              <!-- Top Tier -->
+              <div class="cake-tier tier-top">
+                <div class="icing-drip">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="tier-pearls"></div>
+                <div class="cake-heart-badge">♥</div>
+              </div>
+
+              <!-- Middle Tier -->
+              <div class="cake-tier tier-mid">
+                <div class="icing-drip icing-lavender">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="tier-rosettes">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <!-- Bottom Tier -->
+              <div class="cake-tier tier-bottom">
+                <div class="icing-drip icing-pink">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="tier-ribbon"></div>
+                <div class="tier-pearls bottom-pearls"></div>
+              </div>
+
+              <!-- Cake Plate -->
+              <div class="cake-plate"></div>
+            </div>
+          </div>
+
+          <p id="wishMessage" class="wish-message">
+            Close your eyes, make your sweetest wish &amp; blow out the candles! ✨
+          </p>
+
+          <div class="celebration-actions">
+            <button id="blowCandlesBtn" class="btn-secondary" type="button">
+              <span>Make a Wish &amp; Blow Candles 🕯️</span>
+            </button>
+            <button id="celebrationMusicBtn" class="btn-music-inline" type="button">
+              <span class="inline-music-dot" aria-hidden="true"></span>
+              <span id="celebrationMusicLabel">Play Birthday Song ♪</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: OUR BEAUTIFUL MEMORIES 📸
+         ========================================================= -->
+    <section id="memories" class="section memories-section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">✦ Captured Moments ✦</span>
+          <h2 class="section-title">Our Beautiful Memories <span aria-hidden="true">📸</span></h2>
+          <p class="section-desc">
+            Every picture holds a smile, a story, and a reason why you're so deeply loved.
+            Tap any photo to open it up close.
+          </p>
+        </div>
+
+        <!-- Varied asymmetric editorial photo gallery (all 6 real photos) -->
+        <div class="memories-grid">
+          <!-- Photo 1: Featured Tall Portrait -->
+          <figure
+            class="memory-card card-tall reveal"
+            data-index="0"
+            data-caption="Royal in purple — glowing brighter than the entire garden 💜"
+            data-date="Favourite Click"
+          >
+            <span class="card-heart-pin" aria-hidden="true">♥</span>
+            <div class="memory-photo-wrap">
+              <img
+                src="assets/photos/photo-1-garden-purple.jpg"
+                alt="Sharanya wearing a royal purple salwar standing in a green garden pathway"
+                loading="lazy"
+              />
+              <div class="memory-overlay">
+                <span class="zoom-badge">View Memory ✦</span>
+              </div>
+            </div>
+            <figcaption class="memory-caption">
+              <span class="cap-tag">Garden Serenity</span>
+              <p>Royal in purple — glowing brighter than the entire garden 💜</p>
+            </figcaption>
+          </figure>
+
+          <!-- Photo 2: Tall Hero Half-Saree -->
+          <figure
+            class="memory-card card-hero reveal"
+            data-index="1"
+            data-caption="Pure grace against the hills — our forever princess in purple &amp; teal ✨"
+            data-date="Timeless Beauty"
+          >
+            <span class="card-heart-pin pink" aria-hidden="true">♥</span>
+            <div class="memory-photo-wrap">
+              <img
+                src="assets/photos/photo-2-rooftop-halfsaree.png"
+                alt="Sharanya wearing a purple and teal traditional half-saree on a rooftop overlooking hills"
+                loading="lazy"
+              />
+              <div class="memory-overlay">
+                <span class="zoom-badge">View Memory ✦</span>
+              </div>
+            </div>
+            <figcaption class="memory-caption">
+              <span class="cap-tag">Golden Rooftop</span>
+              <p>Pure grace against the hills — our forever princess ✨</p>
+            </figcaption>
+          </figure>
+
+          <!-- Photo 3: Yellow Sunshine Portrait -->
+          <figure
+            class="memory-card card-classic reveal"
+            data-index="2"
+            data-caption="Golden sunshine, a yellow flower, and the sweetest calm smile 🌼"
+            data-date="Pure Sunshine"
+          >
+            <span class="card-heart-pin gold" aria-hidden="true">♥</span>
+            <div class="memory-photo-wrap">
+              <img
+                src="assets/photos/photo-3-yellow-sunshine.jpg"
+                alt="Sharanya in a yellow lace kurta with a yellow flower tucked behind her ear"
+                loading="lazy"
+              />
+              <div class="memory-overlay">
+                <span class="zoom-badge">View Memory ✦</span>
+              </div>
+            </div>
+            <figcaption class="memory-caption">
+              <span class="cap-tag">Sunshine Akka</span>
+              <p>Golden sunshine, a flower &amp; that calm smile 🌼</p>
+            </figcaption>
+          </figure>
+
+          <!-- Photo 4: Mirror Selfie Polaroid Vibe -->
+          <figure
+            class="memory-card card-polaroid tilt-left reveal"
+            data-index="3"
+            data-caption="Pink dupatta, cute crown filter &amp; effortless Akkiiiii vibes 💕"
+            data-date="Sweet Mirror Snap"
+          >
+            <span class="card-tape" aria-hidden="true"></span>
+            <div class="memory-photo-wrap">
+              <img
+                src="assets/photos/photo-4-mirror-pink.jpg"
+                alt="Mirror selfie of Sharanya in a blue kurta and bright pink dupatta with pink crown filter"
+                loading="lazy"
+              />
+              <div class="memory-overlay">
+                <span class="zoom-badge">View Memory ✦</span>
+              </div>
+            </div>
+            <figcaption class="memory-caption">
+              <span class="cap-tag">Iconic Energy</span>
+              <p>Pink vibes, crown on, forever iconic Akka 💕</p>
+            </figcaption>
+          </figure>
+
+          <!-- Photo 5: Wide Landscape Cute Cat Filter (rotated upright!) -->
+          <figure
+            class="memory-card card-wide reveal"
+            data-index="4"
+            data-caption="Maximum cuteness, silly pixel bows &amp; endless smiles 🎀"
+            data-date="Adorable Moment"
+          >
+            <span class="card-heart-pin" aria-hidden="true">♥</span>
+            <div class="memory-photo-wrap">
+              <img
+                src="assets/photos/photo-5-cute-cat-filter.jpg"
+                alt="Cute selfie of Sharanya in a pink floral top with pixel cat ears and pink bow filter"
+                loading="lazy"
+              />
+              <div class="memory-overlay">
+                <span class="zoom-badge">View Memory ✦</span>
+              </div>
+            </div>
+            <figcaption class="memory-caption">
+              <span class="cap-tag">Cuteness Overload</span>
+              <p>Silly pixel bows &amp; endless smiles that make life lighter 🎀</p>
+            </figcaption>
+          </figure>
+
+          <!-- Photo 6: Cute Bottu Snap -->
+          <figure
+            class="memory-card card-polaroid tilt-right reveal"
+            data-index="5"
+            data-caption="Funny snaps, tiny bottu complaints &amp; memories I'll always laugh at 🥺❤️"
+            data-date="Best Giggle"
+          >
+            <span class="card-tape lavender" aria-hidden="true"></span>
+            <div class="memory-photo-wrap">
+              <img
+                src="assets/photos/photo-6-cute-bottu.jpg"
+                alt="Cute close-up snap of Sharanya with a pink flower sticker and funny bottu caption"
+                loading="lazy"
+              />
+              <div class="memory-overlay">
+                <span class="zoom-badge">View Memory ✦</span>
+              </div>
+            </div>
+            <figcaption class="memory-caption">
+              <span class="cap-tag">Cute Snap Story</span>
+              <p>Little funny snaps that always bring back a smile 🥺</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: A LETTER FROM YOUR THAMMUDU 💌
+         ========================================================= -->
+    <section id="letter" class="section letter-section">
+      <div class="container narrow">
+        <div class="section-heading reveal">
+          <span class="section-kicker">✦ Straight From My Heart ✦</span>
+          <h2 class="section-title">A Letter From Your Thammudu <span aria-hidden="true">💌</span></h2>
+          <p class="section-desc">
+            Every word here is something I truly feel, Akka. Read slowly…
+          </p>
+        </div>
+
+        <div class="letter-wrapper reveal">
+          <!-- Sealed envelope top tab decoration -->
+          <div class="letter-paper">
+            <div class="paper-wax-seal" aria-hidden="true">
+              <span>♥</span>
+            </div>
+
+            <div class="letter-header">
+              <span class="letter-to">To: My Dearest Akkiiiii ❤️</span>
+              <span class="letter-date">29th December • Your Special Day</span>
+            </div>
+
+            <div class="letter-body-area">
+              <!-- Hidden accessible copy + typed animated display -->
+              <div id="letterTyped" class="letter-typed" aria-live="polite"></div>
+              <span id="letterCursor" class="letter-cursor" aria-hidden="true">|</span>
+            </div>
+
+            <div id="letterSignature" class="letter-signoff">
+              <span class="signoff-small">Always rooting for you,</span>
+              <span class="signoff-name">Your Thammudu, Shashank ❤️</span>
+            </div>
+
+            <div class="letter-controls">
+              <button id="letterToggleBtn" class="letter-btn" type="button">Pause</button>
+              <button id="letterInstantBtn" class="letter-btn" type="button">Show Full Letter ✨</button>
+              <button id="letterReplayBtn" class="letter-btn" type="button">Replay Typing ↺</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: SPECIAL MOMENTS ❤️
+         ========================================================= -->
+    <section id="moments" class="section moments-section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">✦ What You Mean To Me ✦</span>
+          <h2 class="section-title">Special Moments <span aria-hidden="true">❤️</span></h2>
+          <p class="section-desc">
+            Four promises and feelings that will never, ever change. Tap any card to feel a little extra love.
+          </p>
+        </div>
+
+        <div class="moments-grid">
+          <article class="moment-card glass-card reveal" tabindex="0">
+            <div class="moment-glow" aria-hidden="true"></div>
+            <div class="moment-icon" aria-hidden="true">🥹</div>
+            <h3>My Forever Akka 🥹</h3>
+            <p class="moment-short">
+              The sister my heart chose — one of the most beautiful blessings I never saw coming.
+            </p>
+            <span class="moment-badge">Always &amp; Forever</span>
+          </article>
+
+          <article class="moment-card glass-card reveal" tabindex="0">
+            <div class="moment-glow pink" aria-hidden="true"></div>
+            <div class="moment-icon" aria-hidden="true">❤️</div>
+            <h3>My Favourite Person ❤️</h3>
+            <p class="moment-short">
+              Through silly fights, teasing, and endless conversations — you still hold my favourite spot.
+            </p>
+            <span class="moment-badge">No. 1 in My Heart</span>
+          </article>
+
+          <article class="moment-card glass-card reveal" tabindex="0">
+            <div class="moment-glow lavender" aria-hidden="true"></div>
+            <div class="moment-icon" aria-hidden="true">🫂</div>
+            <h3>My Permanent Support System 🫂</h3>
+            <p class="moment-short">
+              No matter where life takes us or how situations change, you can always count on me.
+            </p>
+            <span class="moment-badge">Always By Your Side</span>
+          </article>
+
+          <article class="moment-card glass-card reveal" tabindex="0">
+            <div class="moment-glow gold" aria-hidden="true"></div>
+            <div class="moment-icon" aria-hidden="true">🧿</div>
+            <h3>My Forever Rakhi Bond 🧿</h3>
+            <p class="moment-short">
+              Beyond blood relation — a sacred thread of care, warmth, respect, and lifelong loyalty.
+            </p>
+            <span class="moment-badge">Protected &amp; Precious</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: FINAL SURPRISE 🎀
+         ========================================================= -->
+    <section id="finale" class="section finale-section">
+      <!-- Dedicated falling rose petals canvas -->
+      <canvas id="petalCanvas" class="petal-canvas" aria-hidden="true"></canvas>
+      <div class="finale-aurora" aria-hidden="true"></div>
+
+      <div class="container narrow finale-content">
+        <div class="finale-ribbon reveal" aria-hidden="true">🎀</div>
+
+        <p class="finale-line reveal">
+          "Some people enter our lives and become our favourite memories…"
+        </p>
+
+        <p class="finale-line emphasis reveal">
+          "And you, Akki, will always be one of my favourite blessings. ❤️"
+        </p>
+
+        <div class="finale-divider reveal" aria-hidden="true">
+          <span></span>
+          <i>♥</i>
+          <span></span>
+        </div>
+
+        <div class="finale-signature reveal">
+          <span class="sig-lead">Forever your Thammudu,</span>
+          <span class="sig-name">Shashank ❤️</span>
+        </div>
+
+        <div class="finale-actions reveal">
+          <button id="heartShowerBtn" class="btn-finale-glow" type="button">
+            Send Shower of Hearts ❤️
+          </button>
+          <button id="replaySurpriseBtn" class="btn-finale-outline" type="button">
+            Replay Surprise 🎁
+          </button>
+        </div>
+
+        <p class="finale-footer">
+          Made with endless love for Sharanya Royal Bojja • Happy Birthday Akkiiiii 🥹❤️🧿
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal for Enlarged Photos -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Memory photo viewer" hidden>
+    <div class="lightbox-backdrop" data-close="true"></div>
+    <div class="lightbox-panel">
+      <button id="lbClose" class="lb-close" type="button" aria-label="Close photo viewer">×</button>
+      <button id="lbPrev" class="lb-nav lb-prev" type="button" aria-label="Previous photo">‹</button>
+      <button id="lbNext" class="lb-nav lb-next" type="button" aria-label="Next photo">›</button>
+
+      <div class="lb-media-wrap">
+        <span class="lb-heart-deco lb-h1" aria-hidden="true">♥</span>
+        <span class="lb-heart-deco lb-h2" aria-hidden="true">♥</span>
+        <img id="lbImg" src="" alt="" />
+      </div>
+
+      <div class="lb-caption-wrap">
+        <span id="lbDate" class="lb-date"></span>
+        <p id="lbCaption" class="lb-caption"></p>
+        <span id="lbCounter" class="lb-counter"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gentle toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
