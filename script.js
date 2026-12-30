@@ -72,6 +72,18 @@ Love you so much Akkiiiii! ❤️🫂`;
   const blowCandlesBtn = document.getElementById("blowCandlesBtn");
   const wishMessage = document.getElementById("wishMessage");
 
+  // Birthday countdown elements (Target: January 6, 2027)
+  const openingReminderText = document.getElementById("openingReminderText");
+  const celebrationKicker = document.getElementById("celebrationKicker");
+  const celebrationTagline = document.getElementById("celebrationTagline");
+  const countdownCard = document.getElementById("birthdayCountdown");
+  const countdownEyebrow = document.getElementById("countdownEyebrow");
+  const countdownMessage = document.getElementById("countdownMessage");
+  const cdDays = document.getElementById("cdDays");
+  const cdHours = document.getElementById("cdHours");
+  const cdMinutes = document.getElementById("cdMinutes");
+  const cdSeconds = document.getElementById("cdSeconds");
+
   // Gallery / Lightbox elements
   const memoryCards = Array.from(document.querySelectorAll(".memory-card"));
   const lightbox = document.getElementById("lightbox");
@@ -502,6 +514,121 @@ Love you so much Akkiiiii! ❤️🫂`;
   });
 
   // ------------------------------------------------------------------------
+  // BIRTHDAY COUNTDOWN TIMER (Target: January 6, 2027, 00:00:00 local time)
+  // ------------------------------------------------------------------------
+  const BIRTHDAY_TARGET = new Date(2027, 0, 6, 0, 0, 0, 0);
+  const BIRTHDAY_DATE_LABEL = "January 6, 2027";
+  let birthdayReachedCelebrated = false;
+  let lastCountdownState = "upcoming";
+
+  function pad2(num) {
+    return String(Math.max(0, num)).padStart(2, "0");
+  }
+
+  function getBirthdayState(now) {
+    const diffMs = BIRTHDAY_TARGET.getTime() - now.getTime();
+    if (diffMs > 0) {
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+      return { status: "upcoming", days, hours, minutes, seconds };
+    }
+
+    const isBirthdayDay =
+      now.getFullYear() === 2027 && now.getMonth() === 0 && now.getDate() === 6;
+    return {
+      status: isBirthdayDay ? "today" : "past",
+      days: 0,
+      hours: 0,
+      minutes: 0,
+      seconds: 0,
+    };
+  }
+
+  function updateBirthdayCountdown() {
+    const now = new Date();
+    const state = getBirthdayState(now);
+    const prevState = lastCountdownState;
+    lastCountdownState = state.status;
+
+    const d = pad2(state.days);
+    const h = pad2(state.hours);
+    const m = pad2(state.minutes);
+    const s = pad2(state.seconds);
+
+    if (cdDays) cdDays.textContent = d;
+    if (cdHours) cdHours.textContent = h;
+    if (cdMinutes) cdMinutes.textContent = m;
+    if (cdSeconds) cdSeconds.textContent = s;
+
+    if (state.status === "upcoming") {
+      if (countdownCard) countdownCard.classList.remove("celebrating");
+      if (openingReminderText) {
+        openingReminderText.textContent = `${BIRTHDAY_DATE_LABEL} • ${d}d ${h}h ${m}m ${s}s left`;
+      }
+      if (celebrationKicker) {
+        celebrationKicker.textContent = `✦ Counting Down To ${BIRTHDAY_DATE_LABEL} ✦`;
+      }
+      if (celebrationTagline) {
+        celebrationTagline.textContent = "Your special day is almost here, Akkiiiii! 🥹";
+      }
+      if (countdownEyebrow) {
+        countdownEyebrow.textContent = `Counting down to ${BIRTHDAY_DATE_LABEL} ✨`;
+      }
+      if (countdownMessage) {
+        countdownMessage.textContent = `Save the date: ${BIRTHDAY_DATE_LABEL} — Akkiiiii's special day! 🎂💜`;
+      }
+    } else if (state.status === "today") {
+      if (countdownCard) countdownCard.classList.add("celebrating");
+      if (openingReminderText) {
+        openingReminderText.textContent = `Happy Birthday Akkiiiii • ${BIRTHDAY_DATE_LABEL} 🎉`;
+      }
+      if (celebrationKicker) {
+        celebrationKicker.textContent = `✦ Today Belongs To You • ${BIRTHDAY_DATE_LABEL} ✦`;
+      }
+      if (celebrationTagline) {
+        celebrationTagline.textContent = "Today is all about you, Akkiiiii! 🥹";
+      }
+      if (countdownEyebrow) {
+        countdownEyebrow.textContent = `It's ${BIRTHDAY_DATE_LABEL} • Celebration Time! 🎉`;
+      }
+      if (countdownMessage) {
+        countdownMessage.textContent = `It's ${BIRTHDAY_DATE_LABEL} — Happy Birthday Akkiiiii! Today is all about you! 🎉❤️`;
+      }
+
+      if (prevState === "upcoming" && !birthdayReachedCelebrated) {
+        birthdayReachedCelebrated = true;
+        if (surpriseOpened) {
+          launchBurst(burstW / 2, burstH * 0.35, 110, true);
+          showToast(`It's ${BIRTHDAY_DATE_LABEL} — Happy Birthday Akkiiiii! 🎂❤️`);
+        }
+      }
+    } else {
+      if (countdownCard) countdownCard.classList.add("celebrating");
+      if (openingReminderText) {
+        openingReminderText.textContent = `Celebrating Akkiiiii • ${BIRTHDAY_DATE_LABEL} ❤️`;
+      }
+      if (celebrationKicker) {
+        celebrationKicker.textContent = `✦ ${BIRTHDAY_DATE_LABEL} • Forever Special ✦`;
+      }
+      if (celebrationTagline) {
+        celebrationTagline.textContent = "Celebrating you always, Akkiiiii! 🥹";
+      }
+      if (countdownEyebrow) {
+        countdownEyebrow.textContent = `Birthday Date • ${BIRTHDAY_DATE_LABEL} ❤️`;
+      }
+      if (countdownMessage) {
+        countdownMessage.textContent = `Celebrating your special day — ${BIRTHDAY_DATE_LABEL}! Always wishing you endless happiness, Akkiiiii! ❤️✨`;
+      }
+    }
+  }
+
+  updateBirthdayCountdown();
+  setInterval(updateBirthdayCountdown, 1000);
+
+  // ------------------------------------------------------------------------
   // SECTION 1: OPEN SURPRISE GIFT BOX
   // ------------------------------------------------------------------------
   function openSurprise() {
@@ -536,7 +663,11 @@ Love you so much Akkiiiii! ❤️🫂`;
 
       initPetals();
       observeScrollElements();
-      showToast("Happy Birthday Akkiiiii! 🎂❤️");
+      showToast(
+        lastCountdownState === "upcoming"
+          ? `Counting down to ${BIRTHDAY_DATE_LABEL}, Akkiiiii! 🎂❤️`
+          : "Happy Birthday Akkiiiii! 🎂❤️"
+      );
 
       setTimeout(() => {
         document.getElementById("celebration").scrollIntoView({ behavior: "smooth" });

@@ -207,6 +207,11 @@
         Someone has created a little surprise just for you…
       </p>
 
+      <div id="openingDateReminder" class="opening-date-reminder" aria-live="polite">
+        <span aria-hidden="true">🎂</span>
+        <span id="openingReminderText">Birthday Countdown: January 6, 2027</span>
+      </div>
+
       <!-- Animated Gift Box -->
       <div class="gift-stage">
         <div class="gift-halo" aria-hidden="true"></div>
@@ -256,10 +261,44 @@
 
       <div class="container">
         <div class="celebration-header reveal">
-          <span class="section-kicker">✦ Today Belongs To You ✦</span>
+          <span id="celebrationKicker" class="section-kicker">✦ Counting Down To January 6, 2027 ✦</span>
           <h2 class="celebration-happy">Happy Birthday</h2>
           <h3 class="celebration-name">Sharanya Royal Bojja <span class="heart-beat">❤️</span></h3>
-          <p class="celebration-tagline">Today is all about you, Akkiiiii! 🥹</p>
+          <p id="celebrationTagline" class="celebration-tagline">Your special day is almost here, Akkiiiii! 🥹</p>
+        </div>
+
+        <!-- Live Birthday Countdown Card (Target: January 6, 2027) -->
+        <div
+          id="birthdayCountdown"
+          class="countdown-card glass-card reveal"
+          role="region"
+          aria-label="Birthday countdown to January 6, 2027"
+        >
+          <p id="countdownEyebrow" class="countdown-eyebrow">Counting down to January 6, 2027 ✨</p>
+          <div class="countdown-grid" aria-live="polite" aria-atomic="false">
+            <div class="countdown-unit">
+              <span id="cdDays" class="countdown-value">00</span>
+              <span class="countdown-label">Days</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-unit">
+              <span id="cdHours" class="countdown-value">00</span>
+              <span class="countdown-label">Hours</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-unit">
+              <span id="cdMinutes" class="countdown-value">00</span>
+              <span class="countdown-label">Minutes</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-unit">
+              <span id="cdSeconds" class="countdown-value">00</span>
+              <span class="countdown-label">Seconds</span>
+            </div>
+          </div>
+          <p id="countdownMessage" class="countdown-message">
+            Save the date: January 6, 2027 — Akkiiiii's special day! 🎂💜
+          </p>
         </div>
 
         <!-- Animated Birthday Cake Card -->
@@ -550,7 +589,7 @@
 
             <div class="letter-header">
               <span class="letter-to">To: My Dearest Akkiiiii ❤️</span>
-              <span class="letter-date">29th December • Your Special Day</span>
+              <span class="letter-date">January 6, 2027 • Your Special Day</span>
             </div>
 
             <div class="letter-body-area">
@@ -671,7 +710,7 @@
         </div>
 
         <p class="finale-footer">
-          Made with endless love for Sharanya Royal Bojja • Happy Birthday Akkiiiii 🥹❤️🧿
+          Made with endless love for Sharanya Royal Bojja • January 6, 2027 • Happy Birthday Akkiiiii 🥹❤️🧿
         </p>
       </div>
     </section>
